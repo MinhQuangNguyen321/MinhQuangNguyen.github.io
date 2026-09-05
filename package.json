@@ -1,31 +1,19 @@
 {
-  "name": "portfolio",
+  "name": "minh-quang-portfolio",
   "version": "1.0.0",
-  "description": "Nguyen Minh Quang - Portfolio Website inspired by 21Oaks",
-  "type": "module",
+  "description": "Portfolio cá nhân của Nguyễn Minh Quang (CS @ UIT) lấy cảm hứng thiết kế từ 21oaks.org",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "start": "npx serve . -p 3000",
+    "dev": "npx serve . -p 3000"
   },
-  "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "clsx": "^2.1.1",
-    "framer-motion": "^13.2.0",
-    "lucide-react": "^1.41.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwind-merge": "^3.6.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^26.4.1",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.7",
-    "@vitejs/plugin-react": "^6.1.1",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.2.2"
-  }
+  "keywords": [
+    "portfolio",
+    "uit",
+    "frontend",
+    "nextjs",
+    "react",
+    "21oaks"
+  ],
+  "author": "Nguyễn Minh Quang <nmquang132007@gmail.com>",
+  "license": "MIT"
 }

@@ -1,19 +1,1582 @@
 <!doctype html>
-<html lang="vi" class="dark scroll-smooth">
+<html lang="vi" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nguyễn Minh Quang • Software Engineer & Full-Stack Portfolio</title>
-    <meta name="description" content="Portfolio của Nguyễn Minh Quang - Sinh viên năm 2 Computer Science tại UIT (VNU-HCM). Định hướng Full-Stack & Enterprise Java Backend." />
+    <script>
+      // Immediate scroll reset on refresh & progressive enhancement marker
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+      document.documentElement.classList.add("has-js");
+    </script>
+    <title>Nguyễn Minh Quang • Computer Science @ UIT Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio của Nguyễn Minh Quang - Sinh viên năm 2 Computer Science tại UIT (ĐH Công nghệ Thông tin - ĐHQG-HCM). Frontend & Fullstack Developer."
+    />
+    <meta
+      name="keywords"
+      content="Nguyen Minh Quang, Portfolio, UIT, Frontend Developer, React, Next.js, Computer Science"
+    />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nguyễn Minh Quang • Portfolio" />
+    <meta
+      property="og:description"
+      content="Sinh viên năm 2 CS @ UIT • Frontend Developer • Passionate about clean architecture & modern web."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Editorial Serif (Playfair + Instrument Serif style) & Clean Sans (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
   </head>
-  <body class="bg-dark-950 text-cream-100 font-sans selection:bg-accent-indigo/30 selection:text-accent-cyan overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="is-light">
+    <!-- Background Texture / Ambient Glow -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- HEADER (21OAKS INSPIRED: Dynamic, Glass Floating Island) -->
+    <header class="site-header" id="header">
+      <div class="header-container">
+        <!-- Logo -->
+        <a href="#hero" class="logo">
+          <span class="logo-mark">MQ</span>
+          <span class="logo-text">
+            <span class="name">Minh Quang</span>
+            <span class="sub">CS • UIT Year 2</span>
+          </span>
+        </a>
+
+        <!-- Floating Nav Menu -->
+        <nav class="nav-island" aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li>
+              <a href="#about" class="nav-link" data-i18n="nav.about"
+                >Giới thiệu</a
+              >
+            </li>
+            <li>
+              <a href="#skills" class="nav-link" data-i18n="nav.skills"
+                >Kỹ năng</a
+              >
+            </li>
+            <li>
+              <a href="#roadmap" class="nav-link" data-i18n="nav.roadmap"
+                >Lộ trình</a
+              >
+            </li>
+            <li>
+              <a href="#projects" class="nav-link" data-i18n="nav.projects"
+                >Dự án</a
+              >
+            </li>
+            <li>
+              <a href="#contact" class="nav-link" data-i18n="nav.contact"
+                >Liên hệ</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Actions: Language Switcher, Theme Toggle & 21Oaks Action Button -->
+        <div class="header-actions">
+          <!-- Language Switcher (VI / EN) -->
+          <button
+            id="langToggle"
+            class="lang-toggle-btn"
+            aria-label="Switch Language"
+            title="Chuyển ngôn ngữ / Switch Language"
+          >
+            <span class="lang-code active" data-lang="vi">VI</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-code" data-lang="en">EN</span>
+          </button>
+
+          <!-- Theme Switcher -->
+          <button
+            id="themeToggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle Light/Dark Theme"
+            title="Chuyển chế độ Sáng / Tối"
+            data-i18n-title="theme.title"
+          >
+            <i data-lucide="sun" class="icon-sun"></i>
+            <i data-lucide="moon" class="icon-moon"></i>
+          </button>
+
+          <!-- 21Oaks Signature Animated Arrow Pill Button -->
+          <a href="#contact" class="btn-21oaks btn-header">
+            <span class="btn-icon is-left">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+            <span class="btn-text" data-i18n="btn.getInTouch"
+              >Liên hệ ngay</span
+            >
+            <span class="btn-icon is-right">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <!-- Mobile Menu Toggle -->
+          <button
+            class="mobile-toggle"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+          >
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="mobile-nav-content">
+          <a href="#about" class="mobile-link" data-i18n="nav.about"
+            >Giới thiệu</a
+          >
+          <a href="#skills" class="mobile-link" data-i18n="nav.skills"
+            >Kỹ năng</a
+          >
+          <a href="#roadmap" class="mobile-link" data-i18n="nav.roadmap"
+            >Lộ trình</a
+          >
+          <a href="#projects" class="mobile-link" data-i18n="nav.projects"
+            >Dự án</a
+          >
+          <a href="#contact" class="mobile-link" data-i18n="nav.contact"
+            >Liên hệ</a
+          >
+
+          <!-- Mobile Language Switch -->
+          <div class="mobile-lang-wrap" style="margin-top: 0.5rem">
+            <button
+              id="mobileLangToggle"
+              class="lang-toggle-btn"
+              aria-label="Switch Language"
+              style="width: 100%; justify-content: center; height: 42px"
+            >
+              <span class="lang-code active" data-lang="vi"
+                >Tiếng Việt (VI)</span
+              >
+              <span class="lang-divider" style="margin: 0 8px">/</span>
+              <span class="lang-code" data-lang="en">English (EN)</span>
+            </button>
+          </div>
+
+          <div class="mobile-socials">
+            <a
+              href="https://github.com/MinhQuangNguyen321"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+            <a
+              href="https://www.linkedin.com/in/minhquang-nguyen/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <a href="mailto:nmquang132007@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION (21OAKS AESTHETIC: Editorial Typography + Interactive Visual Showcase) -->
+      <section id="hero" class="hero-section" data-section="hero">
+        <div class="container hero-container">
+          <!-- Status Pill -->
+          <div class="hero-status-pill animate-fade-in">
+            <span class="status-dot"></span>
+            <span class="status-text" data-i18n="hero.status"
+              >Sẵn sàng cho thực tập &amp; dự án • UIT ĐHQG-HCM</span
+            >
+          </div>
+
+          <!-- Editorial Headline with 21Oaks Scribble Underline -->
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            Crafting modern
+            <span class="scribble-wrapper" data-scribble="1">
+              interfaces
+              <svg
+                class="scribble-svg"
+                viewBox="0 0 250 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M4 18C45 6 125 4 246 12C180 18 85 22 25 19"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+              </svg> </span
+            ><br />
+            with solid <span class="serif-italic">engineering</span> &amp;
+            curiosity.
+          </h1>
+
+          <!-- Subtitle / Bio -->
+          <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+            Xin chào, mình là <strong>Nguyễn Minh Quang</strong> — Sinh viên năm
+            2 ngành Khoa học Máy tính tại
+            <span class="highlight-text"
+              >Đại học Công nghệ Thông tin (UIT - ĐHQG-HCM)</span
+            >. Đam mê xây dựng web ứng dụng hiệu năng cao với React, Next.js 16
+            và đang mở rộng sâu vào Backend với Java Core, Spring Boot 4 &amp;
+            Hệ thống phân tán.
+          </p>
+
+          <!-- CTA Action Cluster -->
+          <div class="hero-cta-cluster">
+            <a href="#projects" class="btn-21oaks btn-primary">
+              <span class="btn-icon is-left">
+                <i data-lucide="folder-git-2"></i>
+              </span>
+              <span class="btn-text" data-i18n="hero.btnProjects"
+                >Khám phá dự án</span
+              >
+              <span class="btn-icon is-right">
+                <i data-lucide="arrow-down-right"></i>
+              </span>
+            </a>
+
+            <a href="#contact" class="btn-21oaks btn-secondary">
+              <span class="btn-icon is-left">
+                <i data-lucide="mail"></i>
+              </span>
+              <span class="btn-text" data-i18n="hero.btnContact"
+                >Liên hệ ngay</span
+              >
+              <span class="btn-icon is-right">
+                <i data-lucide="arrow-right"></i>
+              </span>
+            </a>
+
+            <div class="quick-contacts">
+              <a
+                href="https://github.com/MinhQuangNguyen321"
+                target="_blank"
+                rel="noopener"
+                class="icon-link"
+                title="GitHub Profile"
+                aria-label="GitHub Profile"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                  ></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/minhquang-nguyen/"
+                target="_blank"
+                rel="noopener"
+                class="icon-link"
+                title="LinkedIn Profile"
+                aria-label="LinkedIn Profile"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  ></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a
+                href="mailto:nmquang132007@gmail.com"
+                class="icon-link"
+                title="Email: nmquang132007@gmail.com"
+              >
+                <i data-lucide="mail"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 21OAKS SIGNATURE: DUAL SHOWCASE (PORTRAIT PHOTO + CODE WORKSPACE) -->
+          <div class="hero-showcase-wrapper">
+            <div class="hero-dual-grid">
+              <!-- Left: Architectural Portrait Card of Minh Quang -->
+              <div class="hero-portrait-card">
+                <div class="portrait-img-container">
+                  <img
+                    src="assets/images/avatar.jpg"
+                    alt="Nguyễn Minh Quang - Sinh viên Khoa học Máy tính UIT"
+                    class="portrait-photo"
+                  />
+                  <div class="portrait-glass-overlay"></div>
+
+                  <!-- 21Oaks Interactive Pin on Portrait -->
+                  <div class="hotspot-pin portrait-pin" data-hotspot="profile">
+                    <div class="pin-marker">
+                      <span class="pin-wave"></span>
+                      <span class="pin-dot"></span>
+                    </div>
+                    <div class="hotspot-tooltip">
+                      <span
+                        class="tooltip-badge"
+                        data-i18n="hero.portraitTooltipBadge"
+                        >Hồ sơ lập trình viên</span
+                      >
+                      <strong data-i18n="hero.portraitTooltipTitle"
+                        >Nguyễn Minh Quang</strong
+                      >
+                      <p data-i18n="hero.portraitTooltipDesc">
+                        Sinh viên năm 2 CS • UIT ĐHQG-HCM
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Top Status Pill -->
+                  <div class="portrait-badge badge-top">
+                    <span class="badge-dot"></span>
+                    <span data-i18n="hero.portraitBadgeTop"
+                      >Sẵn sàng thực tập • UIT CS</span
+                    >
+                  </div>
+
+                  <!-- Bottom Info Badge -->
+                  <div class="portrait-badge badge-bottom">
+                    <div class="badge-avatar-info">
+                      <span class="title" data-i18n="hero.portraitName"
+                        >Nguyễn Minh Quang</span
+                      >
+                      <span class="sub" data-i18n="hero.portraitSub"
+                        >Khoa học Máy tính • UIT (ĐHQG TP.HCM)</span
+                      >
+                    </div>
+                    <a
+                      href="#contact"
+                      class="badge-action-icon"
+                      title="Liên hệ với Quang"
+                    >
+                      <i data-lucide="arrow-up-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Interactive Code Workspace -->
+              <div class="hero-showcase-frame">
+                <!-- Window top bar -->
+                <div class="showcase-topbar">
+                  <div class="dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <div class="tab-label">
+                    <i data-lucide="terminal" class="tab-icon"></i>
+                    <span>minhquang@uit: ~/developer-spec.ts</span>
+                  </div>
+                  <div class="live-pill">
+                    <span class="pulse-indicator"></span>
+                    <span>CS • Year 2</span>
+                  </div>
+                </div>
+
+                <!-- Workspace Interactive Canvas -->
+                <div class="showcase-body">
+                  <div class="code-editor-preview">
+                    <div class="line-numbers">
+                      <span>01</span><span>02</span><span>03</span
+                      ><span>04</span><span>05</span><span>06</span
+                      ><span>07</span><span>08</span><span>09</span
+                      ><span>10</span>
+                    </div>
+                    <pre
+                      class="code-content"
+                    ><code><span class="c-keyword">const</span> <span class="c-variable">developer</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">'Nguyễn Minh Quang'</span>,
+  <span class="c-prop">university</span>: <span class="c-str">'UIT - VNU-HCM'</span>,
+  <span class="c-prop">standing</span>: <span class="c-str">'2nd Year Computer Science'</span>,
+  <span class="c-prop">frontendFocus</span>: [<span class="c-str">'React'</span>, <span class="c-str">'Next.js 16'</span>, <span class="c-str">'TypeScript'</span>],
+  <span class="c-prop">backendLearning</span>: [<span class="c-str">'Java Core'</span>, <span class="c-str">'Spring Boot 4'</span>, <span class="c-str">'SQL'</span>],
+  <span class="c-prop">level</span>: <span class="c-str" data-i18n="hero.codeLevel">'Đã học vững &amp; làm các dự án cơ bản'</span>
+};</code></pre>
+                  </div>
+
+                  <!-- Hotspot Tooltips (Like 21Oaks interactive room points) -->
+                  <div class="interactive-hotspots">
+                    <!-- Hotspot 1: Frontend -->
+                    <div class="hotspot-pin pin-1" data-hotspot="react">
+                      <div class="pin-marker">
+                        <span class="pin-wave"></span>
+                        <span class="pin-dot"></span>
+                      </div>
+                      <div class="hotspot-tooltip">
+                        <span class="tooltip-badge" data-i18n="hero.pin1Badge"
+                          >Trọng tâm Frontend</span
+                        >
+                        <strong data-i18n="hero.pin1Title"
+                          >Modern React &amp; Next.js 16</strong
+                        >
+                        <p data-i18n="hero.pin1Desc">
+                          App Router, Server Actions &amp; UI Tối ưu
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Hotspot 2: DevOps -->
+                    <div class="hotspot-pin pin-2" data-hotspot="cicd">
+                      <div class="pin-marker">
+                        <span class="pin-wave"></span>
+                        <span class="pin-dot"></span>
+                      </div>
+                      <div class="hotspot-tooltip">
+                        <span class="tooltip-badge" data-i18n="hero.pin2Badge"
+                          >Quy trình DevOps</span
+                        >
+                        <strong data-i18n="hero.pin2Title"
+                          >Git &amp; GitHub Actions CI/CD</strong
+                        >
+                        <p data-i18n="hero.pin2Desc">
+                          Tự động hoá quy trình kiểm thử &amp; deploy
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Hotspot 3: Backend -->
+                    <div class="hotspot-pin pin-3" data-hotspot="systems">
+                      <div class="pin-marker">
+                        <span class="pin-wave"></span>
+                        <span class="pin-dot"></span>
+                      </div>
+                      <div class="hotspot-tooltip">
+                        <span class="tooltip-badge" data-i18n="hero.pin3Badge"
+                          >Lộ trình Backend</span
+                        >
+                        <strong data-i18n="hero.pin3Title"
+                          >Java Core &amp; Spring Boot 4</strong
+                        >
+                        <p data-i18n="hero.pin3Desc">
+                          RESTful API, Microservices &amp; System Design
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Showcase Metrics Bar (Clean, Unobstructed & Ergonomic) -->
+                <div class="showcase-metrics-bar">
+                  <div class="metric-card-item">
+                    <div class="badge-icon">
+                      <i data-lucide="check-circle-2"></i>
+                    </div>
+                    <div class="badge-content">
+                      <span class="badge-num" data-i18n="hero.metricSkillsNum"
+                        >12+ Kỹ năng</span
+                      >
+                      <span class="badge-desc" data-i18n="hero.metricSkillsDesc"
+                        >Đã học &amp; làm dự án cơ bản</span
+                      >
+                    </div>
+                  </div>
+
+                  <div class="metric-card-item">
+                    <div class="badge-icon"><i data-lucide="cpu"></i></div>
+                    <div class="badge-content">
+                      <span class="badge-num" data-i18n="hero.metricUitNum"
+                        >CS @ UIT</span
+                      >
+                      <span class="badge-desc" data-i18n="hero.metricUitDesc"
+                        >ĐHQG TP. Hồ Chí Minh</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Caption Bar (21Oaks aesthetic) -->
+                <div class="showcase-bottom-bar">
+                  <span class="caption-text" data-i18n="hero.caption"
+                    >💡 Di chuột vào các điểm ghim để xem chi tiết kiến trúc
+                    &amp; công nghệ</span
+                  >
+                  <span class="scroll-hint" data-i18n="hero.scrollHint"
+                    >Cuộn xuống để xem Skills &darr;</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION (Editorial layout: Story, Philosophy & Foundation) -->
+      <section id="about" class="about-section" data-section="light">
+        <div class="container">
+          <div class="section-label-wrapper">
+            <span class="section-index" data-i18n="about.index">01</span>
+            <span class="section-label" data-i18n="about.label"
+              >Giới thiệu bản thân</span
+            >
+          </div>
+
+          <div class="about-grid">
+            <!-- Left Column: Big Editorial Statement -->
+            <div class="about-statement-col">
+              <h2 class="section-heading" data-i18n-html="about.heading">
+                Xây dựng nền tảng vững chắc từ
+                <span class="scribble-wrapper" data-scribble="2">
+                  giảng đường
+                  <svg
+                    class="scribble-svg"
+                    viewBox="0 0 250 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M3 17C60 6 150 5 245 13C170 19 80 23 20 18"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                đến sản phẩm thực tế.
+              </h2>
+              <div class="about-lead-text" data-i18n="about.lead">
+                "Mình tin rằng một lập trình viên giỏi không chỉ biết dùng
+                framework mới nhất, mà là người hiểu sâu bản chất khoa học máy
+                tính, cấu trúc dữ liệu và khả năng tư duy giải quyết vấn đề."
+              </div>
+
+              <div class="personal-details-card">
+                <!-- Author Mini Profile Header -->
+                <div class="about-author-header">
+                  <img
+                    src="assets/images/avatar.jpg"
+                    alt="Nguyễn Minh Quang"
+                    class="about-avatar-img"
+                  />
+                  <div class="about-author-meta">
+                    <span class="about-author-name">Nguyễn Minh Quang</span>
+                    <span class="about-author-tag" data-i18n="about.authorTag"
+                      >Khoa học Máy tính • UIT Năm 2</span
+                    >
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <span class="detail-label"
+                    ><i data-lucide="graduation-cap"></i>
+                    <span data-i18n="about.schoolLabel">Trường:</span></span
+                  >
+                  <span class="detail-val" data-i18n="about.schoolVal"
+                    >Trường Đại học Công nghệ Thông tin - ĐHQG TP.HCM
+                    (UIT)</span
+                  >
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label"
+                    ><i data-lucide="book-open"></i>
+                    <span data-i18n="about.majorLabel">Ngành:</span></span
+                  >
+                  <span class="detail-val" data-i18n="about.majorVal"
+                    >Khoa học Máy tính (Computer Science) - Năm 2</span
+                  >
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label"
+                    ><i data-lucide="map-pin"></i>
+                    <span data-i18n="about.locationLabel">Khu vực:</span></span
+                  >
+                  <span class="detail-val" data-i18n="about.locationVal"
+                    >TP. Hồ Chí Minh, Việt Nam</span
+                  >
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label"
+                    ><i data-lucide="phone"></i>
+                    <span data-i18n="about.phoneLabel">Hotline:</span></span
+                  >
+                  <a href="tel:0354477874" class="detail-val link"
+                    >0354 477 874</a
+                  >
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label"
+                    ><i data-lucide="mail"></i>
+                    <span data-i18n="about.emailLabel">Email:</span></span
+                  >
+                  <a
+                    href="mailto:nmquang132007@gmail.com"
+                    class="detail-val link"
+                    >nmquang132007@gmail.com</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Focus Areas & Mindset -->
+            <div class="about-content-col">
+              <div class="about-card">
+                <div class="card-icon-box"><i data-lucide="layout"></i></div>
+                <h3 class="card-title" data-i18n="about.card1Title">
+                  Frontend Architecture
+                </h3>
+                <p class="card-p" data-i18n="about.card1Desc">
+                  Đã học và làm dự án cơ bản với: React, Next.js 13 (App
+                  Router), TypeScript. Chú trọng Clean Code, component tái sử
+                  dụng, responsive trên mọi thiết bị và quản lý state linh hoạt
+                  với Redux Toolkit, Zustand &amp; TanStack Query.
+                </p>
+              </div>
+
+              <div class="about-card">
+                <div class="card-icon-box"><i data-lucide="git-merge"></i></div>
+                <h3 class="card-title" data-i18n="about.card2Title">
+                  DevOps &amp; Quy trình phát triển
+                </h3>
+                <p class="card-p" data-i18n="about.card2Desc">
+                  Làm chủ quy trình Git &amp; GitHub chuyên nghiệp, thiết lập
+                  quy trình kiểm thử và tự động hoá với GitHub Actions CI/CD để
+                  đảm bảo code chất lượng trước khi deploy.
+                </p>
+              </div>
+
+              <div class="about-card">
+                <div class="card-icon-box"><i data-lucide="server"></i></div>
+                <h3 class="card-title" data-i18n="about.card3Title">
+                  Hệ thống &amp; Backend Roadmap
+                </h3>
+                <p class="card-p" data-i18n="about.card3Desc">
+                  Đang tập trung trau dồi sâu về Java Core, Spring Boot 4,
+                  RESTful API, Docker, SQL &amp; kiến trúc Microservices, song
+                  song với cấu trúc dữ liệu và giải thuật (DSA) tại UIT.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS MATRIX (21Oaks Minimalist Grid with Categories & Indicators) -->
+      <section id="skills" class="skills-section" data-section="light">
+        <div class="container">
+          <div class="section-label-wrapper">
+            <span class="section-index" data-i18n="skills.index">02</span>
+            <span class="section-label" data-i18n="skills.label"
+              >Kỹ năng chuyên môn</span
+            >
+          </div>
+
+          <div class="section-header-flex">
+            <h2 class="section-heading" data-i18n-html="skills.heading">
+              Kỹ năng
+              <span class="scribble-wrapper" data-scribble="3">
+                đã học
+                <svg
+                  class="scribble-svg"
+                  viewBox="0 0 250 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M5 16C55 5 135 6 245 11C185 18 90 22 25 18"
+                    stroke="currentColor"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              &amp; làm dự án cơ bản
+            </h2>
+            <p class="section-sub-desc" data-i18n="skills.sub">
+              Các kỹ năng kỹ thuật đã được mình học qua các môn chuyên ngành tại
+              UIT, tự nghiên cứu và xây dựng qua các dự án thực hành cơ bản.
+            </p>
+          </div>
+
+          <!-- Skills Grid -->
+          <div class="skills-grid">
+            <!-- Core Web Foundation -->
+            <div class="skill-category-card">
+              <div class="category-header">
+                <span class="category-pill"
+                  ><i data-lucide="code-2"></i> Foundation</span
+                >
+                <h3 data-i18n="skills.catFoundation">Core Web Standards</h3>
+              </div>
+              <ul class="skill-pill-list">
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">HTML5</span>
+                  <span class="skill-tag">Semantic, SEO, a11y</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">CSS3</span>
+                  <span class="skill-tag">Flexbox, Grid, Keyframes</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">JavaScript (ES6+)</span>
+                  <span class="skill-tag">Async/Await, Closures, DOM</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">TypeScript</span>
+                  <span class="skill-tag"
+                    >Strict Types, Generics, Interfaces</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Modern Frameworks -->
+            <div class="skill-category-card">
+              <div class="category-header">
+                <span class="category-pill"
+                  ><i data-lucide="layers"></i> Frontend Ecosystem</span
+                >
+                <h3 data-i18n="skills.catFrontend">Frameworks &amp; State</h3>
+              </div>
+              <ul class="skill-pill-list">
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">React</span>
+                  <span class="skill-tag"
+                    >Hooks, Custom Hooks, Performance</span
+                  >
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">Next.js 16 (App Router)</span>
+                  <span class="skill-tag"
+                    >RSC, Server Actions, Dynamic Routes</span
+                  >
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">Redux Toolkit</span>
+                  <span class="skill-tag">Slices, Thunk, RTK Query</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">Zustand + TanStack Query</span>
+                  <span class="skill-tag"
+                    >Server State, Cache &amp; Mutations</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Styling & UI Engineering -->
+            <div class="skill-category-card">
+              <div class="category-header">
+                <span class="category-pill"
+                  ><i data-lucide="palette"></i> UI &amp; Styling</span
+                >
+                <h3 data-i18n="skills.catStyling">Modern Design Systems</h3>
+              </div>
+              <ul class="skill-pill-list">
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">Tailwind CSS</span>
+                  <span class="skill-tag"
+                    >Utility-First, Responsive, Theming</span
+                  >
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">SCSS / SASS</span>
+                  <span class="skill-tag">Mixins, BEM, Nested Styles</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">Bootstrap</span>
+                  <span class="skill-tag">Grid System, UI Components</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tooling & Workflow -->
+            <div class="skill-category-card">
+              <div class="category-header">
+                <span class="category-pill"
+                  ><i data-lucide="git-branch"></i> Tooling</span
+                >
+                <h3 data-i18n="skills.catDevOps">DevOps &amp; Workflow</h3>
+              </div>
+              <ul class="skill-pill-list">
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">Git &amp; GitHub</span>
+                  <span class="skill-tag">Branching, PRs, Git Flow</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">GitHub Actions</span>
+                  <span class="skill-tag">CI/CD, Auto Lint, Build Checks</span>
+                </li>
+                <li class="skill-pill practiced">
+                  <span class="check-icon">✓</span>
+                  <span class="skill-name">VS Code &amp; Linux</span>
+                  <span class="skill-tag">Dev environment, Terminal</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROADMAP SECTION (⏳ Active Learning & Systems Engineering) -->
+      <section id="roadmap" class="roadmap-section" data-section="light">
+        <div class="container">
+          <div class="section-label-wrapper">
+            <span class="section-index" data-i18n="roadmap.index">03</span>
+            <span class="section-label" data-i18n="roadmap.label"
+              >Lộ trình học tập &amp; Nâng cao</span
+            >
+          </div>
+
+          <div class="section-header-flex">
+            <h2 class="section-heading" data-i18n-html="roadmap.heading">
+              Đang trau dồi
+              <span class="scribble-wrapper" data-scribble="4">
+                mở rộng
+                <svg
+                  class="scribble-svg"
+                  viewBox="0 0 250 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M4 17C45 6 125 5 246 12C180 18 85 22 25 19"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              Backend &amp; Systems
+            </h2>
+            <p class="section-sub-desc" data-i18n="roadmap.sub">
+              Không dừng lại ở Frontend, mục tiêu của mình là trở thành một
+              Fullstack / Software Engineer toàn diện với nền tảng khoa học máy
+              tính sâu sắc.
+            </p>
+          </div>
+
+          <div class="roadmap-timeline">
+            <!-- Item 1 -->
+            <div class="timeline-item in-progress">
+              <div class="timeline-marker">
+                <span class="pulse-ring"></span>
+                <span class="marker-icon"><i data-lucide="coffee"></i></span>
+              </div>
+              <div class="timeline-card">
+                <div
+                  class="timeline-status-badge in-progress-badge"
+                  data-i18n="roadmap.badgeFocus"
+                >
+                  ⏳ Đang tập trung
+                </div>
+                <h3 class="timeline-title" data-i18n="roadmap.item1Title">
+                  Java Core &amp; Object-Oriented Design
+                </h3>
+                <p class="timeline-desc" data-i18n="roadmap.item1Desc">
+                  Củng cố vững chắc 4 tính chất OOP, Collections Framework,
+                  Multithreading &amp; Concurrency, JVM internals và design
+                  patterns chuẩn công nghiệp.
+                </p>
+                <div class="tech-tags">
+                  <span>OOP</span>
+                  <span>Java 17/21</span>
+                  <span>Collections</span>
+                  <span>Streams API</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="timeline-item in-progress">
+              <div class="timeline-marker">
+                <span class="pulse-ring"></span>
+                <span class="marker-icon"><i data-lucide="database"></i></span>
+              </div>
+              <div class="timeline-card">
+                <div
+                  class="timeline-status-badge in-progress-badge"
+                  data-i18n="roadmap.badgeFocus"
+                >
+                  ⏳ Đang tập trung
+                </div>
+                <h3 class="timeline-title" data-i18n="roadmap.item2Title">
+                  SQL &amp; Database Architecture
+                </h3>
+                <p class="timeline-desc" data-i18n="roadmap.item2Desc">
+                  Thiết kế cơ sở dữ liệu quan hệ chuẩn hoá (RDBMS), tối ưu hoá
+                  câu truy vấn (Indexing, Query Execution Plan), Transaction
+                  &amp; ACID properties.
+                </p>
+                <div class="tech-tags">
+                  <span>PostgreSQL</span>
+                  <span>MySQL</span>
+                  <span>Normalization</span>
+                  <span>Indexing</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="timeline-item in-progress">
+              <div class="timeline-marker">
+                <span class="pulse-ring"></span>
+                <span class="marker-icon"><i data-lucide="server"></i></span>
+              </div>
+              <div class="timeline-card">
+                <div
+                  class="timeline-status-badge in-progress-badge"
+                  data-i18n="roadmap.badgePracticing"
+                >
+                  ⏳ Đang thực hành
+                </div>
+                <h3 class="timeline-title" data-i18n="roadmap.item3Title">
+                  Spring Boot 4, RESTful API &amp; Postman
+                </h3>
+                <p class="timeline-desc" data-i18n="roadmap.item3Desc">
+                  Xây dựng REST APIs chuẩn chỉnh với Spring Boot 4, Spring Data
+                  JPA, Spring Security, kiểm thử và tài liệu hoá API toàn diện
+                  qua Postman.
+                </p>
+                <div class="tech-tags">
+                  <span>Spring Boot 4</span>
+                  <span>Spring Security</span>
+                  <span>JPA / Hibernate</span>
+                  <span>Postman API Testing</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="timeline-item planned">
+              <div class="timeline-marker">
+                <span class="marker-icon"><i data-lucide="boxes"></i></span>
+              </div>
+              <div class="timeline-card">
+                <div
+                  class="timeline-status-badge planned-badge"
+                  data-i18n="roadmap.badgeNext"
+                >
+                  ⏳ Lộ trình kế tiếp
+                </div>
+                <h3 class="timeline-title" data-i18n="roadmap.item4Title">
+                  Microservices, Docker &amp; Cloud (AWS)
+                </h3>
+                <p class="timeline-desc" data-i18n="roadmap.item4Desc">
+                  Container hoá ứng dụng với Docker, Service Discovery, API
+                  Gateway, Message Broker và triển khai lên môi trường đám mây
+                  AWS (EC2, S3, RDS).
+                </p>
+                <div class="tech-tags">
+                  <span>Docker</span>
+                  <span>Docker Compose</span>
+                  <span>Microservices</span>
+                  <span>AWS Basics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="timeline-item planned">
+              <div class="timeline-marker">
+                <span class="marker-icon"><i data-lucide="binary"></i></span>
+              </div>
+              <div class="timeline-card">
+                <div
+                  class="timeline-status-badge planned-badge"
+                  data-i18n="roadmap.badgeUit"
+                >
+                  ⏳ Song hành tại UIT
+                </div>
+                <h3 class="timeline-title" data-i18n="roadmap.item5Title">
+                  DSA, System Design &amp; CV / Phỏng vấn
+                </h3>
+                <p class="timeline-desc" data-i18n="roadmap.item5Desc">
+                  Luyện tập giải thuật cấu trúc dữ liệu trên
+                  LeetCode/Codeforces, nghiên cứu nguyên lý thiết kế hệ thống
+                  quy mô lớn và chuẩn bị hồ sơ tuyển dụng chuyên nghiệp.
+                </p>
+                <div class="tech-tags">
+                  <span>Data Structures</span>
+                  <span>Algorithms</span>
+                  <span>System Design</span>
+                  <span>Mock Interview</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION (21Oaks Gallery Style Showcase) -->
+      <section id="projects" class="projects-section" data-section="light">
+        <div class="container">
+          <div class="section-label-wrapper">
+            <span class="section-index" data-i18n="projects.index">04</span>
+            <span class="section-label" data-i18n="projects.label"
+              >Dự án chọn lọc</span
+            >
+          </div>
+
+          <div class="section-header-flex">
+            <h2 class="section-heading" data-i18n-html="projects.heading">
+              Dự án
+              <span class="scribble-wrapper" data-scribble="5">
+                thực hành
+                <svg
+                  class="scribble-svg"
+                  viewBox="0 0 250 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M4 18C45 6 125 4 246 12C180 18 85 22 25 19"
+                    stroke="currentColor"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              &amp; nghiên cứu
+            </h2>
+            <div class="projects-disclaimer-pill">
+              <i data-lucide="info"></i>
+              <span data-i18n="projects.disclaimer"
+                >Dự án học tập &amp; nghiên cứu kỹ thuật • Sẽ tiếp tục cập nhật
+                các dự án lớn trong tương lai</span
+              >
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- PROJECT 1: Next.js 13 Learning -->
+            <article class="project-card">
+              <div class="project-media-wrap">
+                <div class="project-preview-mockup nextjs-mockup">
+                  <div class="mockup-header">
+                    <span class="dot"></span><span class="dot"></span
+                    ><span class="dot"></span>
+                    <span class="url">localhost:3000/nextjs-learning</span>
+                  </div>
+                  <div class="mockup-content">
+                    <div class="code-art">
+                      <span class="tag">&lt;NextAppRouter&gt;</span>
+                      <div class="art-grid">
+                        <div class="art-card">SSR</div>
+                        <div class="art-card">RSC</div>
+                        <div class="art-card">Layouts</div>
+                      </div>
+                      <span class="tag">&lt;/NextAppRouter&gt;</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-tag-overlay">Modern Stack</span>
+              </div>
+
+              <div class="project-info">
+                <div class="project-meta">
+                  <span class="project-type" data-i18n="projects.p1Type"
+                    >Web Application • Deep Dive</span
+                  >
+                  <span class="project-year">2024</span>
+                </div>
+
+                <h3 class="project-title" data-i18n="projects.p1Title">
+                  Next.js 16 Learning &amp; Architecture
+                </h3>
+
+                <p class="project-desc" data-i18n="projects.p1Desc">
+                  Dự án nghiên cứu &amp; thực hành kiến trúc
+                  <strong>Next.js 16 App Router</strong>, Server Components
+                  (RSC), Server Actions, nested layouts, cơ chế
+                  caching/revalidation, SEO optimization và xử lý routing nâng
+                  cao.
+                </p>
+
+                <div class="project-tech-pills">
+                  <span class="pill">Next.js 16</span>
+                  <span class="pill">React 19/18</span>
+                  <span class="pill">App Router</span>
+                  <span class="pill">TypeScript</span>
+                  <span class="pill">Tailwind CSS</span>
+                </div>
+
+                <div class="project-links">
+                  <a
+                    href="https://github.com/MinhQuangNguyen321/nextjs13-learning"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn-21oaks btn-project"
+                  >
+                    <span class="btn-icon is-left">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                        ></path>
+                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                      </svg>
+                    </span>
+                    <span class="btn-text" data-i18n="projects.p1Btn"
+                      >Xem Mã Nguồn</span
+                    >
+                    <span class="btn-icon is-right"
+                      ><i data-lucide="external-link"></i
+                    ></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 2: Weather App -->
+            <article class="project-card">
+              <div class="project-media-wrap">
+                <div class="project-preview-mockup weather-mockup">
+                  <div class="mockup-header">
+                    <span class="dot"></span><span class="dot"></span
+                    ><span class="dot"></span>
+                    <span class="url">weather-forecast.app</span>
+                  </div>
+                  <div class="mockup-content">
+                    <div class="weather-art">
+                      <div class="sun-icon">
+                        <i data-lucide="sun-medium"></i>
+                      </div>
+                      <div class="temp">29°C</div>
+                      <div class="city">Ho Chi Minh City, VN</div>
+                      <div class="weather-stats">
+                        <span>Humidity: 74%</span>
+                        <span>Wind: 14 km/h</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-tag-overlay">API Integration</span>
+              </div>
+
+              <div class="project-info">
+                <div class="project-meta">
+                  <span class="project-type" data-i18n="projects.p2Type"
+                    >Frontend Application</span
+                  >
+                  <span class="project-year">2024</span>
+                </div>
+
+                <h3 class="project-title" data-i18n="projects.p2Title">
+                  Dynamic Weather Application
+                </h3>
+
+                <p class="project-desc" data-i18n="projects.p2Desc">
+                  Ứng dụng dự báo thời tiết thời gian thực: tích hợp REST API
+                  thời tiết, tìm kiếm địa điểm toàn cầu, giao diện trực quan
+                  thích ứng theo điều kiện thời tiết thực tế, quản lý trạng thái
+                  tải (Loading/Error states) mượt mà.
+                </p>
+
+                <div class="project-tech-pills">
+                  <span class="pill">JavaScript</span>
+                  <span class="pill">REST API</span>
+                  <span class="pill">Async/Await</span>
+                  <span class="pill">CSS3 / SCSS</span>
+                  <span class="pill">Responsive</span>
+                </div>
+
+                <div class="project-links">
+                  <a
+                    href="https://github.com/MinhQuangNguyen321/weather-app"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn-21oaks btn-project"
+                  >
+                    <span class="btn-icon is-left">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                        ></path>
+                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                      </svg>
+                    </span>
+                    <span class="btn-text" data-i18n="projects.p2Btn"
+                      >Xem Mã Nguồn</span
+                    >
+                    <span class="btn-icon is-right"
+                      ><i data-lucide="external-link"></i
+                    ></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 3: 21Oaks Inspired Portfolio -->
+            <article class="project-card featured">
+              <div class="project-media-wrap">
+                <div class="project-preview-mockup portfolio-mockup">
+                  <div class="mockup-header">
+                    <span class="dot"></span><span class="dot"></span
+                    ><span class="dot"></span>
+                    <span class="url">minhquang.dev</span>
+                  </div>
+                  <div class="mockup-content">
+                    <div class="portfolio-art">
+                      <div class="art-title">21Oaks Aesthetic Portfolio</div>
+                      <div class="art-pills">
+                        <span>Light/Dark Toggle</span>
+                        <span>Animated Scribbles</span>
+                        <span>Micro-interactions</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-tag-overlay">Current Project</span>
+              </div>
+
+              <div class="project-info">
+                <div class="project-meta">
+                  <span class="project-type" data-i18n="projects.p3Type"
+                    >Personal Branding &amp; Showcase</span
+                  >
+                  <span class="project-year">2024</span>
+                </div>
+
+                <h3 class="project-title" data-i18n="projects.p3Title">
+                  Interactive 21Oaks Aesthetic Portfolio
+                </h3>
+
+                <p class="project-desc" data-i18n="projects.p3Desc">
+                  Trang web cá nhân mang phong cách thiết kế kiến trúc sang
+                  trọng lấy cảm hứng từ 21oaks.org: hệ màu kem ấm áp, chế độ
+                  sáng/tối linh hoạt, nét vẽ scribble animated bằng SVG, nút bấm
+                  trượt icon độc đáo và tối ưu hiệu năng tuyệt đối.
+                </p>
+
+                <div class="project-tech-pills">
+                  <span class="pill">HTML5</span>
+                  <span class="pill">Modern CSS</span>
+                  <span class="pill">JavaScript (ES6+)</span>
+                  <span class="pill">Lucide Icons</span>
+                  <span class="pill">GitHub Pages Ready</span>
+                </div>
+
+                <div class="project-links">
+                  <a
+                    href="https://github.com/MinhQuangNguyen321"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn-21oaks btn-project"
+                  >
+                    <span class="btn-icon is-left">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                        ></path>
+                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                      </svg>
+                    </span>
+                    <span class="btn-text" data-i18n="projects.p3Btn"
+                      >GitHub Profile</span
+                    >
+                    <span class="btn-icon is-right"
+                      ><i data-lucide="external-link"></i
+                    ></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION (Warm, Welcoming & Clean) -->
+      <section id="contact" class="contact-section" data-section="dark">
+        <div class="container">
+          <div class="contact-banner">
+            <div class="contact-banner-content">
+              <div class="section-label-wrapper light-label">
+                <span class="section-index" data-i18n="contact.index">05</span>
+                <span class="section-label" data-i18n="contact.label"
+                  >Liên hệ &amp; Hợp tác</span
+                >
+              </div>
+
+              <h2 class="contact-heading" data-i18n-html="contact.heading">
+                Sẵn sàng cho các cơ hội
+                <span class="serif-italic">thực tập</span> &amp; dự án mới.
+              </h2>
+              <p class="contact-sub" data-i18n="contact.sub">
+                Dù bạn có một vị trí thực tập, một dự án freelance hay đơn giản
+                là muốn trao đổi về công nghệ, mình luôn sẵn lòng kết nối!
+              </p>
+
+              <div class="contact-cards-grid">
+                <!-- Direct Email Card -->
+                <div class="contact-item-card">
+                  <div class="card-icon"><i data-lucide="mail"></i></div>
+                  <div class="card-body">
+                    <span class="label" data-i18n="contact.emailLabel"
+                      >Gửi Email trực tiếp</span
+                    >
+                    <a href="mailto:nmquang132007@gmail.com" class="val"
+                      >nmquang132007@gmail.com</a
+                    >
+                  </div>
+                  <button
+                    class="copy-btn"
+                    data-copy="nmquang132007@gmail.com"
+                    title="Sao chép email"
+                  >
+                    <i data-lucide="copy"></i>
+                  </button>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="contact-item-card">
+                  <div class="card-icon"><i data-lucide="phone-call"></i></div>
+                  <div class="card-body">
+                    <span class="label" data-i18n="contact.phoneLabel"
+                      >Số điện thoại / Zalo</span
+                    >
+                    <a href="tel:0354477874" class="val">0354 477 874</a>
+                  </div>
+                  <button
+                    class="copy-btn"
+                    data-copy="0354477874"
+                    title="Sao chép số điện thoại"
+                  >
+                    <i data-lucide="copy"></i>
+                  </button>
+                </div>
+
+                <!-- LinkedIn Card -->
+                <a
+                  href="https://www.linkedin.com/in/minhquang-nguyen/"
+                  target="_blank"
+                  rel="noopener"
+                  class="contact-item-card link-card"
+                >
+                  <div class="card-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                      ></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </div>
+                  <div class="card-body">
+                    <span class="label" data-i18n="contact.linkedinLabel"
+                      >Mạng xã hội công việc</span
+                    >
+                    <span class="val">linkedin.com/in/minhquang-nguyen</span>
+                  </div>
+                  <div class="arrow-indicator">
+                    <i data-lucide="arrow-up-right"></i>
+                  </div>
+                </a>
+
+                <!-- GitHub Card -->
+                <a
+                  href="https://github.com/MinhQuangNguyen321"
+                  target="_blank"
+                  rel="noopener"
+                  class="contact-item-card link-card"
+                >
+                  <div class="card-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                      ></path>
+                      <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                    </svg>
+                  </div>
+                  <div class="card-body">
+                    <span class="label" data-i18n="contact.githubLabel"
+                      >Kho lưu trữ mã nguồn</span
+                    >
+                    <span class="val">github.com/MinhQuangNguyen321</span>
+                  </div>
+                  <div class="arrow-indicator">
+                    <i data-lucide="arrow-up-right"></i>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Quick Email Composer Trigger -->
+              <div class="direct-action-box">
+                <a
+                  href="mailto:nmquang132007@gmail.com?subject=Hello%20Minh%20Quang%20-%20From%20Portfolio"
+                  class="btn-21oaks btn-contact-big"
+                >
+                  <span class="btn-icon is-left"
+                    ><i data-lucide="send"></i
+                  ></span>
+                  <span class="btn-text" data-i18n="contact.btnSend"
+                    >Gửi email cho Quang ngay</span
+                  >
+                  <span class="btn-icon is-right"
+                    ><i data-lucide="arrow-right"></i
+                  ></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-container">
+        <div class="footer-left">
+          <div class="footer-brand">
+            <span class="brand-name">Nguyễn Minh Quang</span>
+            <span class="brand-tagline" data-i18n="footer.tagline"
+              >2nd Year Computer Science • UIT VNU-HCM</span
+            >
+          </div>
+          <p class="footer-copy" data-i18n-html="footer.copy">
+            Thiết kế lấy cảm hứng từ
+            <a href="https://21oaks.org/" target="_blank" rel="noopener"
+              >21oaks.org</a
+            >
+            với tone màu ấm áp và trải nghiệm tối giản.
+          </p>
+        </div>
+
+        <div class="footer-center">
+          <div class="clock-display">
+            <span class="clock-dot"></span>
+            <span id="localClock">Ho Chi Minh City, VN (GMT+7)</span>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <button id="backToTop" class="back-to-top" aria-label="Lên đầu trang">
+            <span data-i18n="footer.backToTop">Lên đầu trang</span>
+            <i data-lucide="arrow-up"></i>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification for Copy -->
+    <div id="toast" class="toast" role="alert">Đã sao chép vào clipboard!</div>
+
+    <!-- JavaScript Bundle -->
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/main.js"></script>
   </body>
 </html>
